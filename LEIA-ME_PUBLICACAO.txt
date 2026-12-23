@@ -1,0 +1,20 @@
+CLÓVIS — A PESTE | PORTAL STAFF
+Arquivos completos para hospedagem estática
+
+PUBLICAÇÃO NO GITHUB PAGES
+1. Extraia este ZIP.
+2. Envie todos os arquivos extraídos ao repositório do GitHub, incluindo a pasta assets.
+   O index.html deve estar na raiz do repositório, ao lado de style.css, app.js e assets.
+3. Nas configurações do repositório, em Pages, selecione Deploy from a branch.
+   Escolha a branch main e a pasta / (root), e salve.
+4. Depois que a publicação for concluída, abra o link informado pelo GitHub Pages.
+5. Teste o formulário e o download do PDF com dados fictícios.
+
+O portal utiliza HTML, CSS e JavaScript, sem servidor próprio ou banco de dados.
+Os dados do formulário são usados apenas no navegador para gerar o termo preenchido.
+Todos os recursos necessários estão incluídos na pasta assets. O link externo do manual
+de regras requer internet. Para testar, use uma hospedagem HTTP/HTTPS; abrir index.html
+diretamente por file:// pode impedir que o navegador carregue a fonte e o PDF original.
+
+O som fica ativo por padrão. Alguns navegadores exigem um clique para liberar áudio.
+A pasta de destino do PDF segue as preferências de downloads do navegador.

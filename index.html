@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100508"><meta name="description" content="Portal STAFF Clóvis × Lotus Group — Termo de responsabilidade.">
+<title>Clóvis — A Peste | Portal STAFF</title>
+<link rel="stylesheet" href="style.css?v=9">
+<script src="assets/pdf-lib.min.js" defer></script>
+<script src="assets/fontkit.min.js" defer></script>
+<script src="app.js?v=8" defer></script>
+<script src="sound.js?v=2" defer></script>
+<script src="atmosphere.js?v=3" defer></script>
+</head>
+<body data-stage="intro">
+<div class="scene" aria-hidden="true">
+  <div class="scene-photo"></div><canvas id="ravens"></canvas><div class="scene-shade"></div><canvas id="mist"></canvas><div class="fog fog-one"></div><div class="fog fog-two"></div><canvas id="embers"></canvas><div class="grain"></div>
+</div>
+<header class="site-header">
+  <a class="brand" href="#inicio" id="brand" aria-label="Clóvis — Portal STAFF, início"><span class="sigil" aria-hidden="true">✝</span><span><strong>CLÓVIS</strong><small>× LOTUS GROUP</small></span></a>
+  <div class="header-controls"><span class="header-note">PORTAL STAFF <i></i> BRASIL RP</span><button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true" aria-label="Silenciar sons do portal"><span class="sound-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="sound-label">Som ativo</span></button></div>
+</header>
+<main id="main">
+<section class="stage intro" id="intro">
+  <div class="intro-content">
+    <div class="eyebrow"><span class="line" aria-hidden="true"></span> CLÓVIS · A PESTE <span class="line" aria-hidden="true"></span></div>
+    <h1>O preço do<br> <em>poder.</em></h1>
+    <h2 class="intro-subtitle">Assinatura do Termo STAFF</h2>
+    <p class="lead">Antes de receber a confiança da cidade, você precisa conhecer as responsabilidades que ela carrega.</p>
+    <p class="intro-rule">Leia o Termo de Responsabilidade da STAFF para continuar.</p>
+    <button class="primary intro-cta" type="button" id="start">Entrar no portal <span aria-hidden="true">→</span></button>
+    <div class="intro-foot">A confiança é conquistada. Não concedida.</div>
+  </div>
+</section>
+<section class="stage work" id="terms" hidden aria-labelledby="term-title">
+  <div class="panel">
+    <div class="steps" aria-label="Etapa atual: leitura do termo"><span class="current">01 · Leitura</span><span class="step-line"></span><span>02 · Assinatura</span></div>
+    <div class="panel-head"><div><div class="eyebrow">LOTUS GROUP</div><h2 id="term-title" tabindex="-1">Termo de responsabilidade</h2><p>Leia as duas partes antes de prosseguir.</p></div></div>
+    <a class="primary original-term" href="assets/termo-base.pdf" target="_blank" rel="noopener" aria-label="Abrir termo original em PDF em outra aba">Abrir termo original (PDF)<span class="pdf-tab-note">Abre em outra aba</span></a>
+    <article class="document" id="document" tabindex="0" aria-label="Termo de responsabilidade">
+      <div class="document-page" id="part1">
+        <div class="document-label">PARTE 1 DE 2 · COMPROMISSO</div>
+        <p>Eu, <span class="blank">[nome completo]</span>, portador do ID e nome na cidade: <span class="blank">[ID e nome]</span> e e-mail <span class="blank">[e-mail]</span>, venho por meio deste instrumento, declarar <strong>estar ciente do trabalho voluntário, sem fins lucrativos</strong>, realizado nos <strong>SERVIDORES DA LOTUS GROUP (Brasil Roleplay, Alta RJ, Vice City)</strong> pelo prazo de 30 DIAS, a contar desta data. Declaro ter lido e estar de acordo com todas as regras que os SERVIDORES LOTUS GROUP presa, assumindo o compromisso de cumpri-la e respeitá-la em todas as minhas atividades no servidor.</p>
+        <p><strong>Acesse as regras dos servidores da Lotus Group:</strong><br><a href="https://www.regraslotusgroup.com.br" target="_blank" rel="noopener">www.regraslotusgroup.com.br ↗</a></p>
+        <p>Declaro estar ciente e concordar com as seguintes regras e manual de conduta citadas no link acima.</p>
+      </div>
+      <div class="document-page" id="part2" hidden>
+        <div class="document-label">PARTE 2 DE 2 · CONDUTA</div>
+        <p>Vale ressaltar que qualquer abuso de poder ou bugs, que cause problemas ou afete diretamente a economia da cidade será <strong>resultado em exoneração e banimento permanente da cidade.</strong> Pelo extravio de poderes e comportamento que vá contra as regras de conduta, me declaro responsável pelas consequências dos atos cometidos e estou de acordo com as regras impostas acima.</p><p>Declaro por meio deste, ter ciência de que, <strong>eu como membro staff tenho que permanecer pelo prazo de 30 dias (1 mês) na staff, não sendo aceito antes deste prazo, o pedido de desligamento da empresa.</strong> (Ressaltando que este prazo, estipulado 30 dias, pode ser quebrado pela parte do membro quando afetar de forma direta a vida particular do mesmo, assim como, pela parte da empresa quando o membro realizar algum ato que seja contra as regras impostas pelo servidor ou que afete diretamente a economia da cidade).</p>
+      </div>
+    </article>
+    <div class="pagination"><button class="text-button" id="previous-page" type="button" disabled>← Anterior</button><span id="page-count">1 / 2</span><button class="text-button" id="next-page" type="button">Próxima parte →</button></div>
+    <label class="accept" id="accept-label"><input type="checkbox" id="agree" disabled><span>Declaro que li o termo integralmente e concordo com as regras e o manual de conduta da Lotus Group.</span></label>
+    <div class="panel-actions"><button class="secondary" id="back-intro" type="button">← Voltar</button><button class="primary" id="to-form" disabled type="button">Continuar para assinatura <span aria-hidden="true">→</span></button></div>
+  </div>
+</section>
+<section class="stage work" id="signature" hidden aria-labelledby="form-title">
+  <div class="panel form-panel">
+    <div class="steps" aria-label="Etapa atual: assinatura"><span class="done">✓ Leitura</span><span class="step-line"></span><span class="current">02 · Assinatura</span></div>
+    <div class="panel-head"><div><div class="eyebrow">LOTUS GROUP</div><h2 id="form-title" tabindex="-1">Registre seu compromisso.</h2><p>Preencha os dados para gerar seu termo em PDF.</p></div></div>
+    <form id="form">
+      <div class="form-grid">
+        <label class="field full">NOME COMPLETO NA BRASIL RP<input name="nome" autocomplete="off" placeholder="Seu nome completo na Brasil RP" maxlength="120" required></label>
+        <label class="field full">ID e nome na cidade<input name="cidade" placeholder="Ex.: 12345 | Clóvis Silva" maxlength="120" required autocapitalize="words"></label>
+        <label class="field full">E-mail<input name="email" autocomplete="email" type="email" placeholder="seu@email.com" maxlength="150" required></label>
+        <label class="field">Cargo a ser desempenhado<select name="cargo" required><option value="" disabled selected>Selecione o cargo</option><option>Ajudante</option><option>Suporte</option><option>Moderador</option><option>Administrador</option></select></label>
+        <label class="field">Data<input type="date" name="data" readonly required></label>
+        <label class="field full">Assinatura do STAFF<input name="assinatura" placeholder="Digite seu nome para assinatura" maxlength="120" required></label>
+      </div>
+      <p class="privacy-note">Os dados são usados apenas para gerar o PDF no seu navegador. Após baixar, envie o termo ao responsável pela STAFF.</p>
+      <div class="panel-actions"><button class="secondary" id="back-terms" type="button">← Rever termo</button><button class="primary" id="download" type="submit">Gerar termo em PDF <span aria-hidden="true">↗</span></button></div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+    <div id="result" class="result" hidden>
+      <span class="result-icon" aria-hidden="true">✓</span><div><h3>Compromisso registrado.</h3><p>O termo foi gerado. Salve o arquivo e envie ao responsável.</p><div class="result-actions"><button class="primary" id="save-pdf" type="button">Baixar PDF ↓</button><a class="secondary" id="open-pdf" target="_blank" rel="noopener">Abrir PDF ↗</a></div><p class="save-status" id="save-status" role="status" aria-live="polite"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer"><span>CLÓVIS <span class="footer-x">×</span> LOTUS GROUP</span><span>TERMO STAFF · 2026</span></footer>
+<noscript><p class="noscript">Ative o JavaScript para ler e preencher o termo.</p></noscript>
+</body>
+</html>
