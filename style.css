@@ -108,3 +108,49 @@ body:not([data-stage="intro"]) #ravens{opacity:.45}
 /* Mensagens de salvamento do termo, sem alterar a composição do portal. */
 .result .save-status{margin:12px 0 0;color:#efc1bd;font-size:12px;line-height:1.5}
 .result .save-status:empty{display:none}
+
+
+/* Navegação de leitura do termo: ação principal visível e confortável. */
+#terms .pagination {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:12px;
+  align-items:center;
+  padding:18px 0;
+}
+#terms .pagination #previous-page {
+  justify-self:start;
+  min-height:44px;
+  padding:10px 0;
+}
+#terms .pagination #page-count {
+  text-align:center;
+  font-weight:600;
+  font-size:14px;
+  white-space:nowrap;
+}
+#terms .pagination .page-next {
+  justify-self:end;
+  width:min(100%,230px);
+  min-height:56px;
+  padding:14px 20px;
+  font-size:15px;
+  font-weight:700;
+  gap:14px;
+}
+#terms .pagination .page-next:focus-visible {
+  outline:2px solid #ffb6b5;
+  outline-offset:4px;
+}
+@media(max-width:560px) {
+  #terms .pagination {
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:10px 12px;
+    padding:14px 0 18px;
+  }
+  #terms .pagination .page-next {
+    grid-column:1/-1;
+    width:100%;
+    min-height:56px;
+  }
+}
