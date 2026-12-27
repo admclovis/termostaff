@@ -1,7 +1,7 @@
 /* Analytics do Termo STAFF: páginas virtuais e eventos sem conteúdo dos campos. */
 (() => {
   "use strict";
-  const id = "G-C2KGF7F0KL";
+  const id = "G-8EWR73ZP5C";
   const base = location.origin + "/termostaff/";
   const stages = {
     intro: [base, "Termo STAFF — Início"],
