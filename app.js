@@ -23,13 +23,14 @@ const now=new Date();form.elements.data.value=[now.getFullYear(),String(now.getM
 let active='intro',page=1,visitedSecond=false,currentPdfUrl=null,currentPdfBlob=null,currentPdfDataUrl=null,currentPdfName='Termo_STAFF.pdf';
 function show(stage){
   active=stage;intro.hidden=stage!=='intro';terms.hidden=stage!=='terms';signature.hidden=stage!=='signature';
+  window.staffAnalyticsView?.(stage);
   document.body.dataset.stage=stage;window.scrollTo({top:0,behavior:'instant'});
   if(stage==='terms')$('term-title').focus({preventScroll:true});
   if(stage==='signature')$('form-title').focus({preventScroll:true});
   if(stage==='intro')$('start').focus({preventScroll:true});
 }
 function updateAgree(){ $('agree').disabled=!visitedSecond; $('to-form').disabled=!visitedSecond||!$('agree').checked; }
-function setPage(n){page=n;$('part1').hidden=n!==1;$('part2').hidden=n!==2;$('page-count').textContent=n+' / 2';$('previous-page').disabled=n===1;$('next-page').disabled=n===2;$('document').scrollTop=0;if(n===2)visitedSecond=true;updateAgree(); }
+function setPage(n){page=n;$('part1').hidden=n!==1;$('part2').hidden=n!==2;$('page-count').textContent=n+' / 2';$('previous-page').disabled=n===1;$('next-page').disabled=n===2;$('document').scrollTop=0;if(n===2){visitedSecond=true;window.staffAnalyticsEvent?.('staff_term_part2')}updateAgree(); }
 $('brand').addEventListener('click',e=>{e.preventDefault();show('intro')});
 $('start').addEventListener('click',()=>show('terms'));
 $('back-intro').addEventListener('click',()=>show('intro'));
@@ -105,6 +106,7 @@ saveLink.addEventListener('click',()=>{
     // If popups are blocked, still request a conventional file download.
     downloadFile(blob,filename);
   }
+  window.staffAnalyticsEvent?.('staff_pdf_download');
   saveStatus.textContent='Download solicitado. Confira a pasta Downloads do navegador.';
 });
 
@@ -120,7 +122,7 @@ form.addEventListener('submit',async event=>{
    currentPdfBlob=new Blob([bytes],{type:'application/pdf'});
    currentPdfDataUrl=await dataUrlOf(currentPdfBlob);
    currentPdfUrl=URL.createObjectURL(currentPdfBlob);
-   openLink.href=currentPdfUrl;result.hidden=false;status.textContent='';result.scrollIntoView({block:'nearest'});saveLink.focus({preventScroll:true});
+   openLink.href=currentPdfUrl;result.hidden=false;window.staffAnalyticsEvent?.('staff_pdf_generated');status.textContent='';result.scrollIntoView({block:'nearest'});saveLink.focus({preventScroll:true});
   }catch(error){status.textContent=error.name==='TimeoutError'?'O modelo demorou para carregar. Tente novamente.':error.message||'Não foi possível gerar o PDF. Tente novamente.';}
   finally{button.disabled=false;}
 });
