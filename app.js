@@ -1,20 +1,112 @@
 function formatCityIdentity(value){
  const match=String(value).trim().match(/^(\d+)\s*[|•:–—-]?\s*(\p{L}[\p{L}\p{M}\s.'’\-]*)$/u);
  if(!match)throw new Error('No campo ID e nome na cidade, informe primeiro o ID numérico e depois o nome. Ex.: 12345 | Clóvis Silva');
- return match[1]+' | '+match[2].trim().replace(/\s+/g,' ');
+ return match[1]+' - '+match[2].trim().replace(/\s+/g,' ');
 }
 async function makePdf(v){
-if(typeof PDFLib==='undefined')throw new Error('O gerador ainda está carregando. Atualize a página e tente novamente.');
-const {PDFDocument,PDFName,PDFString,rgb}=PDFLib;
-const response=await fetch('assets/termo-base.pdf',{signal:AbortSignal.timeout(20000)});if(!response.ok)throw new Error('Não foi possível carregar o modelo.');
-const doc=await PDFDocument.load(await response.arrayBuffer());doc.registerFontkit(fontkit);const fontResponse=await fetch('assets/arial.ttf',{signal:AbortSignal.timeout(20000)});if(!fontResponse.ok)throw new Error('Não foi possível carregar a fonte Arial.');const font=await doc.embedFont(await fontResponse.arrayBuffer(),{subset:true});const pages=doc.getPages();for(const page of pages){page.node.wrapContentStreams(doc.context.register(doc.context.flateStream("q\n")),doc.context.register(doc.context.flateStream("\nQ")));}
-function write(pi,value,x,top,maxWidth,size=16){const text=String(value).trim();let fs=size;while(font.widthOfTextAtSize(text,fs)>maxWidth&&fs>6)fs-=.25;if(font.widthOfTextAtSize(text,fs)>maxWidth)throw new Error('Um dos nomes é muito longo. Reduza o texto e tente novamente.');pages[pi].drawText(text,{x,y:842-top,size:fs,font,color:rgb(0,0,0)});}
-write(0,v.nome,108,252,235);write(0,formatCityIdentity(v.cidade),171,274,260);write(0,v.email,77,295,195,16);write(1,v.assinatura,190,487,193,16);
-const cargos=['Ajudante','Suporte','Moderador','Administrador'];const index=cargos.indexOf(v.cargo);if(index<0)throw new Error('Selecione um cargo.');write(1,'X',93,573+index*22.1504,11,12);
-write(0,'X',93,593,11,12);
-const [ano,mes,dia]=v.data.split('-');write(1,`${dia}/${mes}/${ano}`,402,707,124,16);
-const rulesLink=doc.context.register(doc.context.obj({Type:'Annot',Subtype:'Link',Rect:[72,308,333,328],Border:[0,0,0],A:{Type:'Action',S:'URI',URI:PDFString.of('https://www.regraslotusgroup.com.br')}}));pages[0].node.addAnnot(rulesLink);
-doc.setTitle('Termo de responsabilidade - Lotus Group');doc.setAuthor('Lotus Group');return doc.save();
+ if(typeof PDFLib==='undefined')throw new Error('O gerador ainda está carregando. Atualize a página e tente novamente.');
+ const {PDFDocument,StandardFonts,rgb}=PDFLib;
+ const [response,fontResponse]=await Promise.all([
+  fetch('assets/termo-lotus-v2.pdf',{signal:AbortSignal.timeout(20000)}),
+  fetch('assets/arial.ttf',{signal:AbortSignal.timeout(20000)})
+ ]);
+ if(!response.ok)throw new Error('Não foi possível carregar o modelo.');
+ if(!fontResponse.ok)throw new Error('Não foi possível carregar a fonte Arial.');
+ const doc=await PDFDocument.load(await response.arrayBuffer());
+ doc.registerFontkit(fontkit);
+ const font=await doc.embedFont(await fontResponse.arrayBuffer(),{subset:true});
+ const bold=await doc.embedFont(StandardFonts.HelveticaBold);
+ const pages=doc.getPages();
+ if(pages.length!==2)throw new Error('O modelo do termo está incompleto.');
+ for(const page of pages)page.node.wrapContentStreams(doc.context.register(doc.context.flateStream('q\n')),doc.context.register(doc.context.flateStream('\nQ')));
+ const white=rgb(1,1,1),black=rgb(0,0,0);
+ const clean=value=>String(value).trim().replace(/\s+/g,' ');
+ function cover(page,x,top,w,h){
+  page.drawRectangle({x,y:page.getHeight()-top-h,width:w,height:h,color:white});
+ }
+ function write(page,value,x,top,maxWidth,size=14,align='left'){
+  const text=clean(value);let fs=size;
+  while(font.widthOfTextAtSize(text,fs)>maxWidth&&fs>6)fs-=.25;
+  const width=font.widthOfTextAtSize(text,fs);
+  if(width>maxWidth)throw new Error('Um dos nomes é muito longo. Reduza o texto e tente novamente.');
+  page.drawText(text,{x:align==='right'?x+maxWidth-width:x,y:page.getHeight()-top,size:fs,font,color:black});
+ }
+ // The new model is a PDF made from two full-page images. Preserve its
+ // artwork and static wording; reflow only the paragraph with personal data.
+ const chunks=[
+  [`Eu, ${clean(v.nome)}, Portador do ID e nome na cidade: ${formatCityIdentity(v.cidade)} e e-mail ${clean(v.email)}, venho por meio deste instrumento, declarar `,font],
+  ['estar ciente do trabalho voluntário, sem fins lucrativos,',bold],
+  [' realizado nos ',font],
+  ['SERVIDORES DA LOTUS GROUP (Brasil Roleplay, Alta RJ, Vice City, Distrito)',bold],
+  [' pelo prazo de 30 DIAS, a contar desta data. Declaro ter lido e estar de acordo com todas as regras que os SERVIDORES LOTUS GROUP presa, assumindo o compromisso de cumpri-la e respeitá-la em todas as minhas atividades no servidor.',font]
+ ];
+ const left=37.4,lineWidth=520.8;
+ function layout(size){
+  const tokens=chunks.flatMap(([text,f])=>text.trim().split(/\s+/).flatMap(word=>{
+   // Long unbroken emails can wrap rather than overflow the margin.
+   if(f.widthOfTextAtSize(word,size)<=lineWidth)return [{word,f}];
+   const parts=[];let part='';
+   for(const ch of word){
+    if(part&&f.widthOfTextAtSize(part+ch,size)>lineWidth){parts.push({word:part,f});part='';}
+    part+=ch;
+   }
+   if(part)parts.push({word:part,f});
+   return parts;
+  }));
+  const lines=[];let line=[],width=0;
+  const space=font.widthOfTextAtSize(' ',size);
+  for(const token of tokens){
+   const w=token.f.widthOfTextAtSize(token.word,size);
+   if(w>lineWidth)return null;
+   if(line.length&&width+space+w>lineWidth){lines.push({line,width});line=[];width=0;}
+   if(line.length)width+=space;
+   line.push({...token,w});width+=w;
+  }
+  if(line.length)lines.push({line,width});return {lines,space};
+ }
+ let size=13.1,measure;
+ for(;size>=9;size-=.25){
+  measure=layout(size);
+  if(measure&&measure.lines.length<=8)break;
+ }
+ if(size<9||!measure||measure.lines.length>8)throw new Error('Os dados são longos demais para o termo. Reduza o texto e tente novamente.');
+ const first=pages[0];
+ cover(first,36,190,524,119);
+ const step=Math.min(20.2,132/Math.max(1,measure.lines.length-1));
+ measure.lines.forEach(({line,width},i)=>{
+  let x=left;
+  const justified=line.length>1?measure.space+(lineWidth-width)/(line.length-1):measure.space;
+  const gap=i===measure.lines.length-1||justified>measure.space*2.5?measure.space:justified;
+  for(const token of line){
+   first.drawText(token.word,{x,y:first.getHeight()-204-i*step,size,font:token.f,color:black});
+   x+=token.w+gap;
+  }
+ });
+ const second=pages[1];
+ const signatureText=clean(v.assinatura);
+ if(font.widthOfTextAtSize(signatureText,14)<=361)write(second,signatureText,38,387,361,14);
+ else{
+  const lines=[];let line='';
+  for(const word of signatureText.split(' ')){
+   const next=line?line+' '+word:word;
+   if(line&&font.widthOfTextAtSize(next,13)>361){lines.push(line);line=word;}else line=next;
+  }
+  if(line)lines.push(line);
+  if(lines.length<=3&&lines.every(l=>font.widthOfTextAtSize(l,13)<=361)){
+   lines.forEach((l,i)=>write(second,l,38,387-15*(lines.length-1-i),361,13));
+  }else write(second,signatureText,38,387,361,14);
+ }
+ const cargos=['Helper','Suporte','Moderador'];
+ const index=cargos.indexOf(v.cargo);
+ if(index<0)throw new Error('Selecione um cargo.');
+ // Check precisely the selected role. The original sample check was cleared.
+ const x=39.3,top=446.9+20.3*index,y=second.getHeight()-top;
+ second.drawLine({start:{x,y:y-3.1},end:{x:x+2.1,y:y-5.5},thickness:1.05,color:black});
+ second.drawLine({start:{x:x+2.1,y:y-5.5},end:{x:x+6.3,y:y-.5},thickness:1.05,color:black});
+ const [ano,mes,dia]=v.data.split('-');
+ write(second,`${dia}/${mes}/${ano}`,500,556.6,58.2,11,'right');
+ doc.setTitle('Termo de responsabilidade - Lotus Group');doc.setAuthor('Lotus Group');
+ return doc.save();
 }
 
 const $=id=>document.getElementById(id);
@@ -123,6 +215,7 @@ form.addEventListener('submit',async event=>{
    currentPdfDataUrl=await dataUrlOf(currentPdfBlob);
    currentPdfUrl=URL.createObjectURL(currentPdfBlob);
    openLink.href=currentPdfUrl;result.hidden=false;window.staffAnalyticsEvent?.('staff_pdf_generated');status.textContent='';result.scrollIntoView({block:'nearest'});saveLink.focus({preventScroll:true});
+   if(frameAllowsDownload()){downloadFile(currentPdfBlob,currentPdfName);window.staffAnalyticsEvent?.('staff_pdf_download');saveStatus.textContent='Download solicitado. Confira a pasta Downloads do navegador.';}
   }catch(error){status.textContent=error.name==='TimeoutError'?'O modelo demorou para carregar. Tente novamente.':error.message||'Não foi possível gerar o PDF. Tente novamente.';}
   finally{button.disabled=false;}
 });
@@ -134,3 +227,4 @@ if(!reduced.matches){
  function animate(t){let dt=Math.min((t-last)/1000,.05);last=t;ctx.clearRect(0,0,w,h);for(const p of particles){p.y-=p.v*dt;p.x+=Math.sin(p.t+t/4000)*6*dt;if(p.y<-4){p.y=h+4;p.x=Math.random()*w}if(p.x<-5)p.x=w;if(p.x>w+5)p.x=0;ctx.globalAlpha=p.a*(.6+.4*Math.sin(p.t+t/900));ctx.fillStyle='#e04c54';ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(animate)}
  resize();window.addEventListener('resize',resize,{passive:true});requestAnimationFrame(animate)
 }
+

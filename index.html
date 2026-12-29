@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css?v=10">
 <script src="assets/pdf-lib.min.js" defer></script>
 <script src="assets/fontkit.min.js" defer></script>
-<script src="app.js?v=9" defer></script>
+<script src="app.js?v=10" defer></script>
 <script src="sound.js?v=2" defer></script>
 <script src="atmosphere.js?v=3" defer></script>
 </head>
@@ -37,11 +37,11 @@
   <div class="panel">
     <div class="steps" aria-label="Etapa atual: leitura do termo"><span class="current">01 · Leitura</span><span class="step-line"></span><span>02 · Assinatura</span></div>
     <div class="panel-head"><div><div class="eyebrow">LOTUS GROUP</div><h2 id="term-title" tabindex="-1">Termo de responsabilidade</h2><p>Leia as duas partes antes de prosseguir.</p></div></div>
-    <a class="primary original-term" href="assets/termo-base.pdf" target="_blank" rel="noopener" aria-label="Abrir termo original em PDF em outra aba">Abrir termo original (PDF)<span class="pdf-tab-note">Abre em outra aba</span></a>
+    <a class="primary original-term" href="assets/termo-lotus-v2.pdf" target="_blank" rel="noopener" aria-label="Abrir termo original em PDF em outra aba">Abrir termo original (PDF)<span class="pdf-tab-note">Abre em outra aba</span></a>
     <article class="document" id="document" tabindex="0" aria-label="Termo de responsabilidade">
       <div class="document-page" id="part1">
         <div class="document-label">PARTE 1 DE 2 · COMPROMISSO</div>
-        <p>Eu, <span class="blank">[nome completo]</span>, portador do ID e nome na cidade: <span class="blank">[ID e nome]</span> e e-mail <span class="blank">[e-mail]</span>, venho por meio deste instrumento, declarar <strong>estar ciente do trabalho voluntário, sem fins lucrativos</strong>, realizado nos <strong>SERVIDORES DA LOTUS GROUP (Brasil Roleplay, Alta RJ, Vice City)</strong> pelo prazo de 30 DIAS, a contar desta data. Declaro ter lido e estar de acordo com todas as regras que os SERVIDORES LOTUS GROUP presa, assumindo o compromisso de cumpri-la e respeitá-la em todas as minhas atividades no servidor.</p>
+        <p>Eu, <span class="blank">[nome completo]</span>, portador do ID e nome na cidade: <span class="blank">[ID e nome]</span> e e-mail <span class="blank">[e-mail]</span>, venho por meio deste instrumento, declarar <strong>estar ciente do trabalho voluntário, sem fins lucrativos</strong>, realizado nos <strong>SERVIDORES DA LOTUS GROUP (Brasil Roleplay, Alta RJ, Vice City, Distrito)</strong> pelo prazo de 30 DIAS, a contar desta data. Declaro ter lido e estar de acordo com todas as regras que os SERVIDORES LOTUS GROUP presa, assumindo o compromisso de cumpri-la e respeitá-la em todas as minhas atividades no servidor.</p>
         <p><strong>Acesse as regras dos servidores da Lotus Group:</strong><br><a href="https://www.regraslotusgroup.com.br" target="_blank" rel="noopener">www.regraslotusgroup.com.br ↗</a></p>
         <p>Declaro estar ciente e concordar com as seguintes regras e manual de conduta citadas no link acima.</p>
       </div>
@@ -62,9 +62,9 @@
     <form id="form">
       <div class="form-grid">
         <label class="field full">NOME COMPLETO NA BRASIL RP<input name="nome" autocomplete="off" placeholder="Seu nome completo na Brasil RP" maxlength="120" required></label>
-        <label class="field full">ID e nome na cidade<input name="cidade" placeholder="Ex.: 12345 | Clóvis Silva" maxlength="120" required autocapitalize="words"></label>
+        <label class="field full">ID e nome na cidade<input name="cidade" placeholder="Ex.: 12345 - Clóvis Silva" maxlength="120" required autocapitalize="words"></label>
         <label class="field full">E-mail<input name="email" autocomplete="email" type="email" placeholder="seu@email.com" maxlength="150" required></label>
-        <label class="field">Cargo a ser desempenhado<select name="cargo" required><option value="" disabled selected>Selecione o cargo</option><option>Ajudante</option><option>Suporte</option><option>Moderador</option><option>Administrador</option></select></label>
+        <label class="field">Cargo a ser desempenhado<select name="cargo" required><option value="" disabled selected>Selecione o cargo</option><option>Helper</option><option>Suporte</option><option>Moderador</option></select></label>
         <label class="field">Data<input type="date" name="data" readonly required></label>
         <label class="field full">Assinatura do STAFF<input name="assinatura" placeholder="Digite seu nome para assinatura" maxlength="120" required></label>
       </div>
@@ -82,3 +82,4 @@
 <noscript><p class="noscript">Ative o JavaScript para ler e preencher o termo.</p></noscript>
 </body>
 </html>
+
